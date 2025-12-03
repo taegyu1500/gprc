@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package video_stream;
+
+// 클라이언트가 요청하는 영상 스트림의 초기 설정/제어 메시지
+message StreamControl {
+  // 클라이언트가 서버에게 보내는 제어 명령 (예: "Start", "Stop", "Adjust_Quality")
+  string command = 1; 
+  // 클라이언트가 서버에게 보내는 해상도 변경 요청 등
+  int32 target_fps = 2;
+}
+
+// 서버가 클라이언트에게 보내는 단일 프레임 메시지
+message FrameChunk {
+  // JPEG 또는 H.264로 압축된 프레임의 바이너리 데이터
+  bytes data = 1; 
+  // 프레임 번호 (순서 유지를 위해 중요)
+  int64 frame_id = 2;
+  // 현재 스트림의 상태 정보
+  string status_info = 3;
+}
+
+// 양방향 스트리밍 서비스 정의
+service CameraStream {
+  // 클라이언트와 서버가 FrameChunk와 StreamControl 메시지를 동시에 주고받음
+  rpc LiveStream (stream StreamControl) returns (stream FrameChunk);
+}

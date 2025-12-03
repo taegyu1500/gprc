@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package streaming;
+
+// 클라이언트와 서버가 주고받을 메시지
+message StreamMessage {
+  string content = 1;
+}
+
+// 서비스 정의: 메서드에 'stream' 키워드 추가
+service StreamService {
+  // 양방향 스트리밍: 요청과 응답 모두 'stream'
+  rpc BidirectionalStream (stream StreamMessage) returns (stream StreamMessage);
+}
